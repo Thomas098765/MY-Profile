@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Thomas Coutarel's Profile</title>
+  <meta name="description" content="This is the profile of Thomas">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+/* ============================================
+   THOMAS COUTAREL — Luxury Profile
+   Aesthetic: Dark gold / Haute couture
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@200;300;400;500&display=swap');
+
+:root {
+  --gold:        #c9a84c;
+  --gold-light:  #e8d08a;
+  --gold-dim:    #7a5f2a;
+  --black:       #09090b;
+  --surface:     #111113;
+  --surface-2:   #1a1a1e;
+  --border:      rgba(201, 168, 76, 0.18);
+  --text:        #e8e4da;
+  --text-muted:  #8a8070;
+  --serif:       'Cormorant Garamond', Georgia, serif;
+  --sans:        'Montserrat', sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: var(--black);
+  color: var(--text);
+  font-family: var(--sans);
+  font-weight: 300;
+  font-size: 15px;
+  letter-spacing: 0.03em;
+  line-height: 1.8;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(201,168,76,0.07) 0%, transparent 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+}
+
+body > * { position: relative; z-index: 1; }
+
+/* Top gold bar */
+.gold-bar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), var(--gold-light), var(--gold), transparent);
+  z-index: 100;
+}
+
+h1 {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(3.2rem, 8vw, 7rem);
+  letter-spacing: 0.06em;
+  line-height: 1;
+  text-align: center;
+  padding: 12vh 2rem 1.5rem;
+  color: var(--text);
+  animation: fadeDown 1.2s ease both;
+}
+
+h1::after {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  margin: 1.6rem auto 0;
+  animation: expand 1.4s ease 0.4s both;
+}
+
+img {
+  display: block;
+  width: 160px;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 50%;
+  margin: 0 auto 2.5rem;
+  border: 1px solid var(--gold-dim);
+  box-shadow:
+    0 0 0 6px rgba(201,168,76,0.06),
+    0 0 40px rgba(201,168,76,0.12),
+    0 20px 60px rgba(0,0,0,0.6);
+  animation: fadeUp 1.2s ease 0.3s both;
+  filter: sepia(12%) contrast(1.05);
+  transition: transform 0.6s ease, box-shadow 0.6s ease;
+}
+
+img:hover {
+  transform: scale(1.04);
+  box-shadow:
+    0 0 0 8px rgba(201,168,76,0.1),
+    0 0 60px rgba(201,168,76,0.2),
+    0 25px 70px rgba(0,0,0,0.7);
+}
+
+body > p:first-of-type {
+  max-width: 560px;
+  margin: 0 auto 3rem;
+  padding: 0 2rem;
+  text-align: center;
+  font-size: 0.88rem;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  line-height: 2;
+  animation: fadeUp 1.2s ease 0.5s both;
+}
+
+body > a.linkedin-cta {
+  display: block;
+  width: fit-content;
+  margin: 0 auto 8vh;
+  padding: 0.75rem 2.8rem;
+  font-family: var(--sans);
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--gold);
+  border: 1px solid var(--gold-dim);
+  position: relative;
+  overflow: hidden;
+  transition: color 0.4s ease, border-color 0.4s ease;
+  animation: fadeUp 1.2s ease 0.7s both;
+}
+
+body > a.linkedin-cta::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent 0%, rgba(201,168,76,0.12) 50%, transparent 100%);
+  transform: translateX(-100%);
+  transition: transform 0.5s ease;
+}
+
+body > a.linkedin-cta:hover { color: var(--gold-light); border-color: var(--gold); }
+body > a.linkedin-cta:hover::before { transform: translateX(100%); }
+
+h2 {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-style: italic;
+  font-size: clamp(2rem, 4vw, 3rem);
+  letter-spacing: 0.04em;
+  color: var(--text);
+  max-width: 760px;
+  margin: 0 auto 1rem;
+  padding: 6vh 2rem 0;
+}
+
+.section-text {
+  max-width: 760px;
+  margin: 0 auto 5vh;
+  padding: 0.5rem 2rem;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  letter-spacing: 0.06em;
+  border-left: 1px solid var(--border);
+  transition: border-color 0.3s ease, color 0.3s ease;
+}
+
+.section-text:hover {
+  border-color: var(--gold-dim);
+  color: var(--text);
+}
+
+h2.follow-title {
+  text-align: center;
+  padding-bottom: 0.5rem;
+}
+
+ul {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  gap: 2.5rem;
+  padding: 2.5rem 2rem 10vh;
+}
+
+ul li a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 1.15rem;
+  text-decoration: none;
+  position: relative;
+  transition: color 0.4s ease, border-color 0.4s ease, transform 0.4s ease;
+}
+
+ul li a::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(201,168,76,0.12), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+ul li a:hover { color: var(--gold); border-color: var(--gold-dim); transform: translateY(-4px); }
+ul li a:hover::before { opacity: 1; }
+
+/* Scroll reveal initial state */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.85s ease, transform 0.85s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes expand {
+  from { width: 0; opacity: 0; }
+  to   { width: 60px; opacity: 1; }
+}
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--black); }
+::-webkit-scrollbar-thumb { background: var(--gold-dim); border-radius: 2px; }
+::selection { background: rgba(201,168,76,0.2); color: var(--gold-light); }
+  </style>
+</head>
+
+<body>
+
+<div class="gold-bar"></div>
+
+<h1>Hello, I'm Thomas</h1>
+<img src="DSC_0548-2.png" alt="Thomas Coutarel">
+<p>I'm passionate about sports, especially swimming, as well as weight training and running. I plan to build a career in finance, ideally in private equity or audit.</p>
+<a class="linkedin-cta" href="https://www.linkedin.com/in/thomas-coutarel-10a210332" target="_blank">Discover My Profile</a>
+
+<h2 class="reveal">Swimming🏊🏼‍♂️</h2>
+<p class="section-text reveal">
+  I'm passionate about Swimming, a sport that teaches both discipline and resilience. I enjoy the focus and calm it brings, as well as the determination it takes to keep improving with every lap. I've been practicing since I was 3 and I keep my determination.
+</p>
+
+<h2 class="reveal">Weightlifting🏋🏻‍♀️</h2>
+<p class="section-text reveal">
+  I'm passionate about Weightlifting.
+</p>
+
+<h2 class="reveal">Running🏃🏻</h2>
+<p class="section-text reveal">
+  I'm passionate about Running.
+</p>
+
+<h2 class="reveal">Finance🏦</h2>
+<p class="section-text reveal">
+  I'm passionate about Finance.
+</p>
+
+<h2 class="follow-title reveal">Follow me</h2>
+
+<ul class="reveal">
+  <li>
+    <a href="https://snapchat.com/t/SXn264pr">
+      <i class="fa-brands fa-snapchat"></i>
+    </a>
+  </li>
+  <li>
+    <a href="https://www.instagram.com/t.ctrel?igsh=MXFnY2xmN3Y3eWkzNA%3D%3D&utm_source=qr">
+      <i class="fa-brands fa-instagram"></i>
+    </a>
+  </li>
+  <li>
+    <a href="https://www.tiktok.com/thomas_coutarel">
+      <i class="fa-brands fa-tiktok"></i>
+    </a>
+  </li>
+</ul>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
